@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "todo-service"
+version = "1.0.0"
+description = "A versioned REST ToDo microservice with a companion HTTP CLI."
+requires-python = ">=3.11"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+# Make both the API package (src/) and the CLI package (repo root) importable
+# without an editable install.
+pythonpath = ["src", "."]
+testpaths = ["tests"]

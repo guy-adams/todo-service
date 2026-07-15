@@ -1,0 +1,20 @@
+# Runtime + test dependencies for the ToDo Service.
+#
+# Pins are lower-bounded at the newest stable releases that ship prebuilt wheels
+# for CPython 3.14 (the CI interpreter). We intentionally avoid old pydantic-core
+# pins that would require a Rust source build on new interpreters, and avoid
+# uvicorn's optional C-extension extras (uvloop/httptools) for the same reason.
+
+# --- API framework ---
+fastapi>=0.118.0
+uvicorn>=0.34.0
+pydantic>=2.13.4
+pydantic-core>=2.46.0
+starlette>=0.40.0
+
+# --- CLI + HTTP client ---
+click>=8.1.7
+httpx>=0.28.1
+
+# --- Tests ---
+pytest>=8.3.4
